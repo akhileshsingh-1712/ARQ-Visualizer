@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ARQ Protocol Visualizer</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Exo+2:wght@300;400;600;700;900&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!--  Header  -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-icon">⟳</span>
+        <span class="logo-text">ARQ <em>Visualizer</em></span>
+      </div>
+      <div class="header-tag">Automatic Repeat reQuest · Protocol Simulator</div>
+    </div>
+  </header>
+
+  <!-- Main Layout  -->
+  <main class="app-main">
+
+    <!-- ══ LEFT: Controls ══ -->
+    <aside class="panel control-panel">
+      <h2 class="panel-title">Control Panel</h2>
+
+      <div class="control-group">
+        <label class="ctrl-label">Protocol</label>
+        <div class="protocol-selector" id="protocolSelector">
+          <button class="proto-btn active" data-proto="saw">Stop-and-Wait</button>
+          <button class="proto-btn" data-proto="gbn">Go-Back-N</button>
+          <button class="proto-btn" data-proto="sr">Selective Repeat</button>
+        </div>
+      </div>
+
+      <div class="control-group">
+        <label class="ctrl-label">
+          Packet Loss Probability
+          <span class="ctrl-val" id="lossVal">40%</span>
+        </label>
+      </div>
+
+      <div class="control-group">
+        <label class="ctrl-label">
+          Animation Speed
+          <span class="ctrl-val" id="speedVal">1×</span>
+        </label>
+        <input type="range" id="speedSlider" min="1" max="5" value="2" class="slider" />
+        <div class="slider-track-labels"><span>Slow</span><span>Fast</span></div>
+      </div>
+
+      <div class="control-group">
+        <label class="ctrl-label">
+          Total Packets
+          <span class="ctrl-val" id="pktCountVal">8</span>
+        </label>
+        <input type="range" id="pktCount" min="3" max="16" value="8" class="slider" />
+        <div class="slider-track-labels"><span>3</span><span>16</span></div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn btn-start" id="startBtn">▶ Start</button>
+        <button class="btn btn-reset" id="resetBtn">↺ Reset</button>
+      </div>
+
+      <!-- Window Size info -->
+      <div class="info-box" id="windowInfo">
+        <span class="info-icon">ℹ</span>
+        <span id="windowText">Send one packet at a time. Waits for ACK before proceeding.</span>
+      </div>
+    </aside>
+
+    <!-- ══ CENTER: Visualization ══ -->
+    <section class="panel viz-panel">
+      <h2 class="panel-title">Network Simulation</h2>
+
+      <div class="network-stage" id="networkStage">
+
+        <!-- Sender Node -->
+        <div class="node sender-node" id="senderNode">
+          <div class="node-icon">📡</div>
+          <div class="node-label">Sender</div>
+          <div class="node-window" id="senderWindow">
+            <div class="window-label">TX Window</div>
+            <div class="window-slots" id="txSlots"></div>
+          </div>
+        </div>
+
+        <!-- Channel -->
+        <div class="channel-area" id="channelArea">
+          <div class="channel-line data-line">
+            <span class="channel-label-txt">Data →</span>
+          </div>
+          <div class="channel-line ack-line">
+            <span class="channel-label-txt">← FEEDBACK</span>
+          </div>
+          <div class="packet-layer" id="packetLayer"></div>
+        </div>
+
+        <!-- Receiver Node -->
+        <div class="node receiver-node" id="receiverNode">
+          <div class="node-icon">🖥</div>
+          <div class="node-label">Receiver</div>
+          <div class="node-window" id="receiverWindow">
+            <div class="window-label">RX Buffer</div>
+            <div class="window-slots" id="rxSlots"></div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ─── Stats Dashboard ───────────────────────── -->
+      <div class="stats-dashboard">
+        <div class="stat-card">
+          <div class="stat-num" id="statSent">0</div>
+          <div class="stat-lbl">Packets Sent</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num lost" id="statLost">0</div>
+          <div class="stat-lbl">Packets Lost</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num retx" id="statRetx">0</div>
+          <div class="stat-lbl">Retransmissions</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num eff" id="statEff">—</div>
+          <div class="stat-lbl">Efficiency</div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ══ RIGHT: Log ══ -->
+    <aside class="panel log-panel">
+      <h2 class="panel-title">
+        Event Log
+        <button class="btn-clear-log" id="clearLog">Clear</button>
+      </h2>
+      <div class="log-scroll" id="logScroll">
+        <p class="log-idle">Simulation not started yet.</p>
+      </div>
+    </aside>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
